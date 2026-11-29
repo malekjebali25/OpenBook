@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Document</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+          <a class="navbar-brand fw-bold" href="index.html">📚 OpenBook</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+              <li class="nav-item"><a class="nav-link" href="catalogue.html">Catalogue & Prêts</a></li>
+              <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+              <li class="nav-item"><a class="nav-link btn btn-light text-primary ms-lg-2 px-3" href="auth.html" id="navAuthBtn">Connexion</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <main class="container my-5">
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-sm p-4">
+              <h2 class="fw-bold mb-3">Contactez-nous</h2>
+              <div id="contactAlert"></div>
+              <form id="contactForm" novalidate>
+                <div class="mb-3">
+                  <label for="contactName" class="form-label">Nom complet</label>
+                  <input type="text" class="form-control" id="contactName" required>
+                  <div class="invalid-feedback">Veuillez saisir votre nom (min. 3 caractères).</div>
+                </div>
+                <div class="mb-3">
+                  <label for="contactEmail" class="form-label">Adresse Email</label>
+                  <input type="email" class="form-control" id="contactEmail" required>
+                  <div class="invalid-feedback">Veuillez saisir une adresse email valide.</div>
+            </div>
+            <div class="mb-3">
+                <label for="contactMessage" class="form-label">Message</label>
+              <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+              <div class="invalid-feedback">Le message doit contenir au moins 10 caractères.</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-dark text-white text-center py-4 mt-auto">
+    <div class="container">
+      <p class="mb-1 fw-bold">OpenBook - Plateforme de Prêt Numérique</p>
+      <p class="mb-0 small text-secondary">Créé par [Votre Nom & Prénom] - ISET Béja 2026-27</p>
+    </div>
+  </footer>
+
+  <script src="https://jsdelivr.net"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+    
+</body>
+</html>

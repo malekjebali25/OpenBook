@@ -1,0 +1,101 @@
+!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue - OpenBook</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">📚 OpenBook</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" href="catalogue.html">Catalogue & Prêts</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-light text-primary ms-lg-2 px-3" href="auth.html" id="navAuthBtn">Connexion</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <h2 class="fw-bold mb-4">Catalogue des E-books</h2>
+
+    <!-- Barre de Recherche & Filtre par Catégorie -->
+    <div class="row g-3 mb-4 bg-light p-3 rounded border">
+      <div class="col-12 col-md-6">
+        <input type="text" id="searchInput" class="form-control" placeholder="Rechercher par titre ou auteur...">
+      </div>
+      <div class="col-12 col-md-4">
+        <select id="categoryFilter" class="form-select">
+          <option value="all">Toutes les catégories</option>
+          <option value="Informatique">Informatique</option>
+          <option value="Littérature">Littérature</option>
+          <option value="Sciences">Sciences</option>
+        </select>
+      </div>
+      <div class="col-12 col-md-2">
+        <button class="btn btn-secondary w-100" id="resetFilters">Réinitialiser</button>
+      </div>
+    </div>
+
+    <!-- Liste des livres générée par JS -->
+    <div class="row g-4" id="booksContainer"></div>
+
+    <!-- Section Mes Réservations -->
+    <hr class="my-5">
+    <h3 class="h4 fw-bold mb-3">📌 Mes Emprunts Réservés</h3>
+    <div id="reservationsList" class="list-group"></div>
+  </main>
+
+  <!-- Modal Fiche Détaillée & Réservation -->
+  <div class="modal fade" id="bookModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="modalTitle">Titre du livre</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Auteur :</strong> <span id="modalAuthor"></span></p>
+          <p><strong>Catégorie :</strong> <span id="modalCategory" class="badge bg-primary"></span></p>
+          <p id="modalDesc"></p>
+          <hr>
+          <form id="reserveForm">
+            <input type="hidden" id="modalBookId">
+            <div class="mb-3">
+              <label for="borrowDate" class="form-label">Date de début d'emprunt :</label>
+              <input type="date" id="borrowDate" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="borrowDuration" class="form-label">Durée du prêt :</label>
+              <select id="borrowDuration" class="form-select">
+                <option value="7 jours">7 jours</option>
+                <option value="14 jours">14 jours</option>
+                <option value="30 jours">30 jours</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Confirmer la réservation</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white text-center py-4 mt-auto">
+    <div class="container">
+      <p class="mb-1 fw-bold">OpenBook - Plateforme de Prêt Numérique</p>
+      <p class="mb-0 small text-secondary">Créé par Chihi Hideya- ISET Béja 2026-27</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
