@@ -1,86 +1,179 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <title>Document</title>
+
+    <title>Connexion | OpenBook</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="../css/style_012757.css">
 </head>
-<body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+
+<body class="auth-page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark auth-navbar">
         <div class="container">
-          <a class="navbar-brand fw-bold" href="index.html">📚 OpenBook</a>
-          <div class="ms-auto">
-            <a href="index.html" class="btn btn-outline-light btn-sm">Retour à l'accueil</a>
-          </div>
+            <a class="navbar-brand fw-bold" href="../index_011947.html">
+                📚 OpenBook
+            </a>
+
+            <a href="../index_011947.html" class="btn btn-outline-gold btn-sm">
+                Retour à l'accueil
+            </a>
         </div>
-      </nav>
-    
-      <main class="container my-5">
-        <div class="row justify-content-center">
-          <div class="col-12 col-md-6">
-            <div id="authAlert"></div>
-        <div class="card shadow-sm">
-          <div class="card-header">
-            <ul class="nav nav-tabs card-header-tabs" id="authTabs">
-              <li class="nav-item">
-                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#loginTab">Connexion</button>
-              </li>
-              <li class="nav-item">
-                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#registerTab">Inscription</button>
-              </li>
-            </ul>
-          </div>
-          <div class="card-body tab-content p-4">
-             <!-- Formulaire Connexion -->
-             <div class="tab-pane fade show active" id="loginTab">
-                <form id="loginForm">
-                  <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" id="loginEmail" class="form-control" required>
-                  </div>
-                  <div class="mb-3">
-                    <label class="form-label">Mot de passe</label>
-                    <input type="password" id="loginPassword" class="form-control" required>
-                  </div>
-                  <button type="submit" class="btn btn-primary w-100">Se connecter</button>
-                </form>
-              </div>
-  
-              <!-- Formulaire Inscription -->
-              <div class="tab-pane fade" id="registerTab">
-                <form id="registerForm">
-                  <div class="mb-3">
-                    <label class="form-label">Nom complet</label>
-                    <input type="text" id="regName" class="form-control" required>
-                  </div>
-                  <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" id="regEmail" class="form-control" required>
-                  </div>
-                  <div class="mb-3">
-                    <label class="form-label">Mot de passe (min. 6 caractères)</label>
-                    <input type="password" id="regPassword" class="form-control" minlength="6" required>
-                  </div>
-                  <button type="submit" class="btn btn-success w-100">Créer un compte</button>
-                </form>
+    </nav>
+
+    <!-- AUTH SECTION -->
+    <main class="container auth-container">
+
+        <div class="row justify-content-center align-items-center">
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <div class="auth-card">
+
+                    <div class="text-center mb-4">
+                        <h1>Bienvenue chez OpenBook</h1>
+                        <p>Votre bibliothèque numérique vous attend.</p>
+                    </div>
+
+                    <div id="authAlert"></div>
+
+                    <!-- TABS -->
+                    <ul class="nav nav-tabs auth-tabs" id="authTabs">
+                        <li class="nav-item">
+                            <button class="nav-link active"
+                                data-bs-toggle="tab"
+                                data-bs-target="#loginTab"
+                                type="button">
+                                Connexion
+                            </button>
+                        </li>
+
+                        <li class="nav-item">
+                            <button class="nav-link"
+                                data-bs-toggle="tab"
+                                data-bs-target="#registerTab"
+                                type="button">
+                                Inscription
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content p-4">
+
+                        <!-- CONNEXION -->
+                        <div class="tab-pane fade show active" id="loginTab">
+
+                            <form id="loginForm">
+
+                                <div class="mb-3">
+                                    <label for="loginEmail" class="form-label">
+                                        Adresse e-mail
+                                    </label>
+
+                                    <input type="email"
+                                        id="loginEmail"
+                                        class="form-control"
+                                        placeholder="exemple@email.com"
+                                        required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="loginPassword" class="form-label">
+                                        Mot de passe
+                                    </label>
+
+                                    <input type="password"
+                                        id="loginPassword"
+                                        class="form-control"
+                                        placeholder="Votre mot de passe"
+                                        required>
+                                </div>
+
+                                <button type="submit" class="btn btn-gold w-100">
+                                    Se connecter
+                                </button>
+
+                            </form>
+                        </div>
+
+                        <!-- INSCRIPTION -->
+                        <div class="tab-pane fade" id="registerTab">
+
+                            <form id="registerForm">
+
+                                <div class="mb-3">
+                                    <label for="regName" class="form-label">
+                                        Nom complet
+                                    </label>
+
+                                    <input type="text"
+                                        id="regName"
+                                        class="form-control"
+                                        placeholder="Votre nom"
+                                        required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="regEmail" class="form-label">
+                                        Adresse e-mail
+                                    </label>
+
+                                    <input type="email"
+                                        id="regEmail"
+                                        class="form-control"
+                                        placeholder="exemple@email.com"
+                                        required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="regPassword" class="form-label">
+                                        Mot de passe
+                                    </label>
+
+                                    <input type="password"
+                                        id="regPassword"
+                                        class="form-control"
+                                        minlength="6"
+                                        placeholder="Minimum 6 caractères"
+                                        required>
+                                </div>
+
+                                <button type="submit" class="btn btn-gold w-100">
+                                    Créer mon compte
+                                </button>
+
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="text-center auth-note">
+                    OpenBook — Lire, découvrir et partager.
+                </p>
+
             </div>
         </div>
-      </div>
-    </div>
-  </div>
-</main>
 
-<footer class="bg-dark text-white text-center py-4 mt-auto">
-  <div class="container">
-    <p class="mb-0 small text-secondary">OpenBook - ISET Béja 2026-27</p>
-</div>
-</footer>
+    </main>
 
-<script src="https://jsdelivr.net"></script>
-<script src="js/script.js"></script>
-</body>
-</html>
+    <!-- FOOTER -->
+    <footer class="auth-footer text-center">
+        <p class="mb-0">© 2026-2027 OpenBook | ISET Béja</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Auth JavaScript -->
+    <script src="../js/auth.js"></script>
+
 </body>
 </html>
